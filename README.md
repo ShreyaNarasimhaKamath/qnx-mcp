@@ -30,32 +30,39 @@ Built for the QNX Global Hackathon, category **Developer Tooling & Host Tools**.
 
 ## Setup
 
+Full walkthrough with every gotcha: [`docs/CODELAB.md`](docs/CODELAB.md). Short version:
+
 1. Install QNX SDP 8.0 and the QEMU Quick Start Target Image (free non-commercial license:
    https://www.qnx.com/getqnx). Avoid spaces in install and workspace paths.
-2. Boot the QEMU image and make sure you can `ssh` into it (TODO: document port/user).
-3. Install this package:
+2. Boot the QEMU image (from WSL2 Ubuntu on Windows: `mkqnximage --run`), find its IP with
+   `mkqnximage --getip`, set a password for `qnxuser` from the serial console (`passwd qnxuser`),
+   then install your SSH key: `ssh-copy-id qnxuser@<ip>`.
+3. Install this package (the `mcp` SDK must be 1.x):
    ```
-   pip install -e .
+   pip install -e . "mcp<2"
    ```
 4. Configure via environment variables:
    ```
-   QNX_SDP_ROOT=C:/qnx800
-   QNX_TARGET_HOST=127.0.0.1
-   QNX_TARGET_PORT=2222
-   QNX_TARGET_USER=<user on the QNX target>
-   QNX_SSH_KEY=<optional path to private key>
-   QNX_MCP_WORKSPACE=<folder the agent may write to>
+   QNX_SDP_ROOT=C:/qnx800                 # SDP install folder
+   QNX_TARGET_HOST=<ip of the QNX VM>     # default 127.0.0.1
+   QNX_TARGET_PORT=22                     # default 22
+   QNX_TARGET_USER=qnxuser                # default qnxuser
+   QNX_SSH_KEY=<optional private key>     # default: your normal ssh keys
+   QNX_SSH_VIA_WSL=1                      # run ssh/scp through WSL (VM reachable only from WSL)
+   QNX_MCP_WORKSPACE=<folder the agent may write to>   # default ./workspace
    ```
 5. Check everything: `qnx-mcp-cli check`
-6. Register the server with your MCP client, e.g. Claude Desktop / Claude Code:
+6. Use it from an MCP client. In Claude Code the repo's `.mcp.json` registers the server
+   automatically; elsewhere add:
    ```json
-   { "mcpServers": { "qnx": { "command": "qnx-mcp" } } }
+   { "mcpServers": { "qnx": { "command": "python", "args": ["-m", "qnx_mcp.server"] } } }
    ```
 
 ## Try it without an agent
 
 ```
-qnx-mcp-cli build examples/hello/hello.c      # copy examples into the workspace first
+copy examples\hello\hello.c workspace\hello.c   # (Windows) or cp on Linux
+qnx-mcp-cli build hello.c
 qnx-mcp-cli deploy bin/hello-x86_64
 qnx-mcp-cli run /tmp/hello-x86_64
 ```
