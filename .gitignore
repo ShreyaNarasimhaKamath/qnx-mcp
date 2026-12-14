@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+*.o
+# agent scratch area: examples worth keeping live under examples/
+workspace/*
+!workspace/.gitkeep

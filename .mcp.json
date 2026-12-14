@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "qnx": {
+      "command": "python",
+      "args": ["-m", "qnx_mcp.server"],
+      "env": {
+        "QNX_SDP_ROOT": "${QNX_SDP_ROOT:-C:/qnx800}",
+        "QNX_TARGET_HOST": "${QNX_TARGET_HOST:-192.168.122.146}",
+        "QNX_TARGET_USER": "${QNX_TARGET_USER:-qnxuser}",
+        "QNX_SSH_VIA_WSL": "${QNX_SSH_VIA_WSL:-1}"
+      }
+    }
+  }
+}

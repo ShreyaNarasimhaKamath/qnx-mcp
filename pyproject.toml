@@ -1,0 +1,19 @@
+[project]
+name = "qnx-mcp"
+version = "0.1.0"
+description = "MCP server that lets AI agents build, deploy, run and debug programs on QNX SDP 8.0"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2,<2"]
+
+[project.scripts]
+qnx-mcp = "qnx_mcp.server:main"
+qnx-mcp-cli = "qnx_mcp.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
