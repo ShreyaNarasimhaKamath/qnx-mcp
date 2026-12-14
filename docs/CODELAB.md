@@ -79,7 +79,7 @@ The VM's network is only reachable from WSL, so `qnx-mcp` runs `ssh`/`scp` throu
 ## 6. Build, deploy, run
 
 ```
-git clone <this repo> && cd qnx-mcp
+git clone https://github.com/ShreyaNarasimhaKamath/qnx-mcp.git && cd qnx-mcp
 pip install -e . "mcp<2"
 set QNX_SDP_ROOT=C:/qnx800
 set QNX_MCP_WORKSPACE=%CD%\workspace

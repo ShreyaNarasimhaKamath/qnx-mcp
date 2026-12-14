@@ -47,6 +47,6 @@ Raspberry Pi 5 / aarch64 target testing, richer trace tooling, and CI use.
 QNX SDP 8.0, qcc, QEMU, WSL2, Python, Model Context Protocol, Claude Code
 
 ## Links to fill in before submitting
-- GitHub repo (public): <URL>
+- GitHub repo (public): https://github.com/ShreyaNarasimhaKamath/qnx-mcp
 - YouTube demo video (< 3 min, public): <URL>
-- Codelab: <repo URL>/blob/main/docs/CODELAB.md
+- Codelab: https://github.com/ShreyaNarasimhaKamath/qnx-mcp/blob/main/docs/CODELAB.md
